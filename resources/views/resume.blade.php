@@ -36,7 +36,7 @@
         .pdf-mode {
             width: 210mm;
             min-height: 297mm;
-            padding: 20mm;
+            /* padding: 20mm; */
             margin: 0 auto;
             box-shadow: none;
             border-radius: 0;
@@ -59,7 +59,7 @@
         }
 
         /* List rapi */
-        ul {
+        /* ul {
             list-style-type: disc;
             margin: 4px 0 8px 18px;
             padding: 0;
@@ -70,7 +70,7 @@
             margin-bottom: 3px;
             line-height: 1.5;
             page-break-inside: avoid;
-        }
+        } */
 
         /* Fix spacing */
         .mb-6 {

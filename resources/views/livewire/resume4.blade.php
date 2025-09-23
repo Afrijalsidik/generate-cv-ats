@@ -297,7 +297,7 @@
                 @endif
             </div>
 
-            <div id="cv-content" class="cv-container mx-auto bg-white text-black" style="width: 794px; padding: 32px;">
+            <div id="cv-content" class="cv-container mx-auto bg-white text-black" style="width: 794px; ">
                 <!-- Header Section -->
                 <header class="text-gray-800 p-6">
                     <h1 class="text-3xl font-bold">{{ $isGenerated ? $name : 'AFRIJAL SIDIK' }}</h1>

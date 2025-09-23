@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use Livewire\Component;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class Resume4 extends Component
 {
@@ -15,6 +16,7 @@ class Resume4 extends Component
     public $hobbies = [];
     public $isGenerated = false;
     public $pdfReady = false;
+
     public function mount()
     {
         // Inisialisasi data default
@@ -73,7 +75,32 @@ class Resume4 extends Component
 
     public function downloadPDF()
     {
-        $this->dispatch('download-pdf');
+        $data = [
+            'name' => $this->name,
+            'role' => $this->role,
+            'address' => $this->address,
+            'email' => $this->email,
+            'phone' => $this->phone,
+            'summary' => $this->summary,
+            'educations' => $this->educations,
+            'experiences' => $this->experiences,
+            'skills' => $this->skills,
+            'certificates' => $this->certificates,
+            'languages' => $this->languages,
+            'hobbies' => $this->hobbies,
+        ];
+        // Di controller, tambahkan options ini
+        $pdf = Pdf::loadView('pdf.cv-template', $data);
+        $pdf->setPaper('A4', 'portrait');
+        $pdf->setOptions([
+            'defaultFont' => 'Inter',
+            'isRemoteEnabled' => true, // untuk Google Fonts
+            'chroot' => public_path(), // jika perlu akses file lokal
+        ]);
+
+        return response()->streamDownload(function () use ($pdf) {
+            echo $pdf->stream();
+        }, 'cv-ats.pdf');
     }
 
     // Tambah field dinamis
